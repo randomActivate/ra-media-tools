@@ -1,5 +1,9 @@
 # Roadmap
 
+Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) (Public, branch utama `main`, remote `origin`). Dokumentasi awal telah di-push; belum ada implementasi atau release binary.
+
+Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
+
 Roadmap ini hanya rencana. Setiap fase memerlukan persetujuan sebelum mulai; kriteria berikut adalah gerbang penerimaan, bukan klaim bahwa pekerjaan telah selesai. Pengujian dan dokumentasi tiap fase wajib mengikuti scope yang disepakati.
 
 ## Fase 01 — Project Foundation
@@ -90,4 +94,5 @@ Roadmap ini hanya rencana. Setiap fase memerlukan persetujuan sebelum mulai; kri
 - **Penerimaan:** seluruh kriteria release ditandatangani, isu kritis selesai, artefak dan instruksi verifikasi tersedia.
 - **Pengujian:** test suite dan CI lengkap pada target yang diklaim, update/rollback end-to-end.
 - **Dokumentasi:** changelog, security policy, release notes, platform matrix.
-- **Risiko/dependensi:** keputusan URL resmi, signing key, lisensi, dan kebijakan dukungan masih TBD.
+- **Sumber rilis yang direncanakan:** [GitHub Releases repository resmi](https://github.com/randomActivate/ra-media-tools/releases); belum ada release atau binary aplikasi yang dijanjikan.
+- **Risiko/dependensi:** signing key, lisensi, detail kebijakan distribusi, dan kebijakan dukungan masih TBD.

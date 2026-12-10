@@ -2,7 +2,7 @@
 
 ## Identitas dan sumber kebenaran
 
-RA Media Tools adalah CLI lintas platform berbahasa Rust dengan executable `ra`, milik Random Activated. Dokumen spesifikasi dan roadmap di `docs/` adalah sumber kebenaran produk. URL repository GitHub, lisensi, model bisnis, dan keputusan distribusi yang belum disetujui tetap TBD.
+RA Media Tools adalah CLI lintas platform berbahasa Rust dengan executable `ra`, milik Random Activated. Repository resmi adalah [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools), Public, branch utama `main`, dengan remote lokal `origin`. Dokumen spesifikasi dan roadmap di `docs/` adalah sumber kebenaran produk. Lisensi, model bisnis, signing key, dan detail keputusan distribusi yang belum disetujui tetap TBD.
 
 ## Sebelum mengerjakan tugas
 
@@ -26,14 +26,14 @@ RA Media Tools adalah CLI lintas platform berbahasa Rust dengan executable `ra`,
 - Periksa lisensi dependency, konfigurasi FFmpeg/codec, dan model sebelum redistribusi. Jangan mengunduh atau membundel binary tanpa pemeriksaan asal, lisensi, dan checksum.
 - Downloader tidak boleh melewati DRM, autentikasi, paywall, atau kontrol akses.
 - AI berjalan lokal; jelaskan bahwa detail dapat direkonstruksi dan tidak dijamin benar. CPU fallback harus tersedia; GPU perlu diuji.
-- Update hanya dari distribusi resmi Random Activated setelah URL dan aset rilis resmi dikonfirmasi; verifikasi checksum/tanda tangan jika tersedia dan rencanakan rollback.
+- Update direncanakan mengambil informasi rilis dari [GitHub Releases resmi](https://github.com/randomActivate/ra-media-tools/releases). URL repository sudah dikonfirmasi, tetapi belum ada implementasi, release, atau binary yang dinyatakan tersedia. Signing key serta detail distribusi tetap TBD; verifikasi checksum/tanda tangan dan rollback harus dirancang sebelum implementasi.
 - Jangan menginisialisasi Git, membuat repository, mengubah remote/auth, commit, push, atau mengunggah apa pun kecuali pengguna secara eksplisit menyetujuinya.
 - Jangan mengambil keputusan lisensi, model bisnis, atau distribusi yang berstatus TBD tanpa persetujuan.
 
-## Tahap dokumentasi awal
+## Status fondasi
 
-Tahap pertama hanya membangun fondasi dokumentasi. Jangan membuat source code, Cargo workspace/crate, memasang dependency, memasang/mengunduh engine atau model, menjalankan build, membuat repository, atau menginisialisasi Git. Berhenti setelah deliverable tahap yang disetujui selesai dan tunggu arahan pengguna.
+Fondasi dokumentasi dan integrasi repository GitHub sudah selesai; belum ada source code, Cargo workspace/crate, dependency, engine, atau model. Jangan memulai Fase 01 atau fase berikutnya sebelum pengguna menyetujuinya.
 
 ## Dokumentasi terminal
 
-Setiap prosedur/perintah terminal yang didokumentasikan harus menjelaskan tujuan, fungsi, parameter, contoh, persyaratan, kemungkinan error, dan tautan dokumentasi relevan. Gunakan URL placeholder yang jelas untuk repository sampai URL resminya dikonfirmasi.
+Setiap prosedur/perintah terminal yang didokumentasikan harus menjelaskan tujuan, fungsi, parameter, contoh, persyaratan, kemungkinan error, dan tautan dokumentasi GitHub atau dependency yang relevan. Gunakan URL resmi `https://github.com/randomActivate/ra-media-tools`; jangan menggantinya dengan placeholder.

@@ -1,6 +1,8 @@
 # Panduan Pengembangan
 
-Panduan ini mencatat alur yang direncanakan. Pada tahap dokumentasi awal belum ada `Cargo.toml`, crate, source code, dependency, atau build yang dibuat.
+Panduan ini mencatat alur yang direncanakan. Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Dokumentasi awal sudah di-push; belum ada `Cargo.toml`, crate, source code, dependency, release binary, atau build aplikasi.
+
+Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
 ## Prasyarat yang direncanakan
 
@@ -42,4 +44,4 @@ Dokumentasi resmi: [Cargo](https://doc.rust-lang.org/cargo/), [rustfmt](https://
 
 ## Dokumentasi perintah terminal
 
-Setiap panduan perintah harus mencakup tujuan, fungsi, parameter, contoh, persyaratan, kemungkinan error, dan tautan dokumentasi GitHub/dependency yang relevan. URL repository menggunakan `<URL_REPOSITORY_GITHUB_RESMI_TBD>` sampai dikonfirmasi.
+Setiap panduan perintah harus mencakup tujuan, fungsi, parameter, contoh, persyaratan, kemungkinan error, dan tautan dokumentasi GitHub/dependency yang relevan. Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools). Untuk panduan kolaborasi GitHub, gunakan juga tautan GitHub Docs di [GITHUB_SETUP.md](GITHUB_SETUP.md). Contoh perintah Cargo di atas hanya berlaku setelah workspace dibuat; rujukan Cargo/rustfmt/Clippy disertakan karena dokumentasi resmi perintah tersebut disediakan oleh proyek Rust.

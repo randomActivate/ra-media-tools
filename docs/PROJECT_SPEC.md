@@ -11,9 +11,11 @@
 | Pemilik | Random Activated |
 | Bahasa | Rust Stable |
 | Bentuk | CLI lintas platform, pemrosesan lokal tanpa backend/VPS/cloud |
-| Repository resmi | `https://github.com/randomActivate/ra-media-tools` **belum dikonfirmasi; jangan digunakan sebagai URL aktif** |
-| URL repository sementara dalam dokumen | `<URL_REPOSITORY_GITHUB_RESMI_TBD>` |
-| Lisensi, model bisnis, kebijakan distribusi | TBD |
+| Repository resmi | [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) |
+| Visibility | Public |
+| Branch utama / remote | `main` / `origin` |
+| Status repository | Dokumentasi awal telah di-push; belum ada source code atau release aplikasi |
+| Lisensi, model bisnis, signing key, detail kebijakan distribusi | TBD |
 
 ## Platform
 
@@ -69,11 +71,11 @@ Jangan hapus file asli atau menimpa hasil tanpa izin. Beri nama baru saat bentro
 
 ## Rancangan CLI
 
-Perintah yang direncanakan (belum tersedia): `ra download`, `convert`, `compress`, `enhance`, `batch`, `info`, `merge`, `split`, `config`, `doctor`, `models`, `update`, `version`, `changelog`, `help`. Contoh rancangan: `ra download "URL" --connections 8`, `ra convert video.mp4 --to mp3`, `ra compress foto.png --mode lossless`, `ra enhance foto.jpg --scale 2`, `ra doctor`, `ra update --check`, `ra models list`. Semua contoh adalah desain antarmuka, bukan klaim fungsi.
+Perintah yang direncanakan (belum tersedia): `ra download`, `convert`, `compress`, `enhance`, `batch`, `info`, `merge`, `split`, `config`, `doctor`, `models`, `update`, `version`, `changelog`, `help`. Contoh rancangan: `ra download "URL" --connections 8`, `ra convert video.mp4 --to mp3`, `ra compress foto.png --mode lossless`, `ra enhance foto.jpg --scale 2`, `ra doctor`, `ra update --check`, `ra models list`. Semua contoh adalah desain antarmuka, bukan klaim fungsi; lihat repository resmi [RA Media Tools](https://github.com/randomActivate/ra-media-tools).
 
 ## Update GitHub
 
-Fitur wajib yang direncanakan: periksa versi lokal, rilis resmi GitHub, perbandingan versi dan changelog; minta konfirmasi sebelum mengunduh/memasang; pilih paket berdasarkan OS/arsitektur; verifikasi checksum dan tanda tangan bila tersedia; pemasangan aman, rollback, serta perlindungan konfigurasi/data. Sumber dibatasi pada distribusi resmi Random Activated. Endpoint dan repository resmi TBD; jangan mengarang atau mengunci URL sebelum konfirmasi.
+Fitur wajib yang direncanakan: periksa versi lokal dan informasi rilis dari [GitHub Releases repository resmi](https://github.com/randomActivate/ra-media-tools/releases), bandingkan versi dan changelog; minta konfirmasi sebelum mengunduh/memasang; pilih paket berdasarkan OS/arsitektur; verifikasi checksum dan tanda tangan bila tersedia; pemasangan aman, rollback, serta perlindungan konfigurasi/data. URL repository resmi sudah dikonfirmasi, tetapi belum ada implementasi, release, atau binary aplikasi yang tersedia/dijanjikan. Signing key dan detail kebijakan distribusi tetap TBD.
 
 ## Keamanan dan batas kualitas
 

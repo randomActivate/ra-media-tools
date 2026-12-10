@@ -2,6 +2,12 @@
 
 **Status:** rancangan konseptual. Tidak ada workspace, crate, atau source code yang dibuat dalam tahap dokumentasi awal.
 
+## Repository proyek
+
+Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools), Public, branch utama `main`, remote lokal `origin`. Branch ini berisi dokumentasi awal; belum ada implementasi atau GitHub Release binary.
+
+Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
+
 ## Prinsip
 
 - Rust Stable, Cargo Workspace monorepo, modular monolith.
@@ -62,7 +68,7 @@ Default storage mengikuti OS di spesifikasi; pengguna dapat mengganti root. Pisa
 
 ## Update dan trust
 
-Update manager hanya mengakses GitHub Releases resmi Random Activated setelah repository/URL dikonfirmasi. Cocokkan versi dan target OS/arsitektur, tampilkan changelog dan minta konfirmasi, verifikasi checksum/tanda tangan bila tersedia, pasang secara aman, dan dukung rollback. Detail endpoint, format manifest, kunci tanda tangan, dan strategi paket masih TBD.
+Update manager direncanakan mengambil informasi rilis hanya dari [GitHub Releases repository resmi](https://github.com/randomActivate/ra-media-tools/releases). Repository sudah dikonfirmasi; belum ada implementasi, release, atau binary yang tersedia/dijanjikan. Cocokkan versi dan target OS/arsitektur, tampilkan changelog dan minta konfirmasi, verifikasi checksum/tanda tangan bila tersedia, pasang secara aman, dan dukung rollback. Signing key dan detail kebijakan distribusi tetap TBD; format manifest dan strategi paket masih perlu dirancang.
 
 ## Keamanan dan batasan
 
