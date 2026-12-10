@@ -1,5 +1,8 @@
 //! Menyediakan operasi dasar aplikasi yang tidak bergantung pada antarmuka terminal.
 
+// Mengekspos model konfigurasi tanpa membawa ketergantungan CLI ke dalam core.
+pub mod konfigurasi;
+
 // Mengimpor derive error agar kesalahan core memiliki representasi yang konsisten.
 use thiserror::Error;
 

@@ -1,6 +1,6 @@
 # Panduan Pengembangan
 
-Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan; `config` serta `doctor` masih placeholder. Configuration Engine, System Diagnostics, fitur media, dan binary yang diterbitkan melalui GitHub Release belum tersedia.
+Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan; model/default konfigurasi Fase 02.3.1 tersedia di `ra-core`. Loader/merge Configuration Engine, `config`, `doctor`, System Diagnostics, fitur media, dan binary yang diterbitkan melalui GitHub Release belum tersedia.
 
 Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
@@ -46,7 +46,7 @@ Rujukan: [GitHub Docs — secure use of third-party actions](https://docs.github
 
 ## Pengembangan Fase 02
 
-Command Tree Fase 02.2 telah diimplementasikan. Sebelum melanjutkan fase berikutnya, pastikan persetujuan pengguna dan baca keputusan serta kriteria penerimaan di [PROJECT_SPEC.md](PROJECT_SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md), dan [ROADMAP.md](ROADMAP.md). Configuration Engine dan System Diagnostics belum diimplementasikan. Targetnya Linux x86_64 dengan Rust Stable dan Cargo Workspace yang ada; pertahankan modular monolith.
+Command Tree Fase 02.2 serta model/default konfigurasi Fase 02.3.1 telah diimplementasikan. Sebelum melanjutkan tahap berikutnya, pastikan persetujuan pengguna dan baca keputusan serta kriteria penerimaan di [PROJECT_SPEC.md](PROJECT_SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md), dan [ROADMAP.md](ROADMAP.md). Loader/merge Configuration Engine dan System Diagnostics belum diimplementasikan. Targetnya Linux x86_64 dengan Rust Stable dan Cargo Workspace yang ada; pertahankan modular monolith.
 
 Configuration Engine yang direncanakan menggabungkan nilai per field dengan prioritas default aplikasi → TOML → environment variables → CLI. Environment variables yang ditetapkan: `RA_GENERAL_LOG_LEVEL` dan `RA_STORAGE_OUTPUT_DIRECTORY`. CLI hanya berlaku pada proses berjalan dan tidak menulis balik file.
 
@@ -80,7 +80,7 @@ Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`; default `warn`;
 
 `config validate` saat TOML rusak menampilkan error lalu keluar `3`; command normal yang membutuhkan konfigurasi berhenti tanpa fallback. `doctor` tetap melaporkan pemeriksaan lain yang independen dari konfigurasi.
 
-Serde, TOML, dan library direktori platform masih kandidat evaluasi. Jangan menambahkan dependency sebelum persetujuan implementasi; Tokio tidak otomatis diperlukan.
+Serde 1.0.230 dengan derive telah dipilih dan digunakan untuk model konfigurasi; MSRV upstream kompatibel dengan Rust 1.85 dan lisensinya MIT atau Apache-2.0. TOML dan library direktori platform tetap ditunda sampai loader/lokasi memerlukannya; Tokio tidak otomatis diperlukan.
 
 Sebelum Fase 02 dinyatakan selesai, verifikasi command tree dan exit code, prioritas serta validasi konfigurasi, perilaku aman file init, `config show`/`path`, diagnostics untuk dependency opsional, dan redaksi logging. Tambahkan unit/integration test untuk jalur sukses dan error, jalankan pemeriksaan CI, lalu sinkronkan dokumentasi. Command lanjutan tidak boleh disebut berfungsi sampai handler dan pengujiannya selesai.
 

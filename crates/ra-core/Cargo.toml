@@ -11,3 +11,5 @@ rust-version.workspace = true
 thiserror.workspace = true
 # Menulis event diagnostik tanpa merekam input rahasia.
 tracing.workspace = true
+# Menurunkan implementasi serialisasi model untuk integrasi format konfigurasi berikutnya.
+serde.workspace = true

@@ -25,3 +25,5 @@ thiserror = "2.0"
 tracing = "0.1"
 # Menggunakan subscriber format dan filter environment untuk logging terminal.
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Menyediakan derive serialisasi/deserialisasi untuk model konfigurasi bersama.
+serde = { version = "1.0.230", features = ["derive"] }

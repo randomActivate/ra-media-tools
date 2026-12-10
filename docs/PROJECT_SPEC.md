@@ -1,6 +1,6 @@
 # RA Media Tools — Spesifikasi Proyek
 
-**Status:** fondasi CLI Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan serta diuji. Command `config` dan `doctor` dikenali, tetapi masih placeholder; Configuration Engine, System Diagnostics, dan fitur media belum diimplementasikan.
+**Status:** fondasi CLI Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan serta diuji. Fondasi model dan default konfigurasi Fase 02.3.1 tersedia di `ra-core`; loader/merge Configuration Engine, command `config`, System Diagnostics, dan fitur media belum diimplementasikan.
 
 ## Identitas
 
@@ -23,7 +23,7 @@ Target rancangan: Linux (termasuk Debian, Ubuntu, Parrot OS), Windows CMD/PowerS
 
 ## Arsitektur dan teknologi yang direncanakan
 
-Monorepo Cargo Workspace dengan modular monolith. Teknologi yang sudah digunakan pada Fase 01: Clap, Tracing, Anyhow, dan Thiserror. Kandidat Fase 02: Serde, TOML, serta library direktori platform setelah evaluasi. Tokio bukan kebutuhan otomatis. Reqwest dan Indicatif tetap kandidat fase fitur yang memerlukannya. Docker opsional dan bukan runtime requirement.
+Monorepo Cargo Workspace dengan modular monolith. Teknologi yang sudah digunakan: Clap, Tracing, Anyhow, Thiserror, dan Serde 1.0.230 dengan derive untuk model konfigurasi. TOML serta library direktori platform tetap menunggu tahap yang memerlukannya dan evaluasi implementasi. Tokio bukan kebutuhan otomatis. Reqwest dan Indicatif tetap kandidat fase fitur yang memerlukannya. Docker opsional dan bukan runtime requirement.
 
 ## Kapabilitas yang direncanakan
 
@@ -155,7 +155,7 @@ Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`, dengan default 
 
 Kriteria penerimaan: command tree konsisten; konfigurasi default tersedia; TOML dapat dibaca dan divalidasi; penggabungan per field dan prioritas benar; command normal mengikuti STOP/FAIL-SAFE; `config validate`/`doctor` tetap mendiagnosis konfigurasi rusak dengan kode `3`; `config init` atomik, tidak menimpa, dan aman terhadap race/symlink; `config show` menampilkan sumber serta menyamarkan nilai sensitif; `config path` bekerja; status doctor dan exit code konsisten; logging aman; seluruh tes dan CI lulus; dokumentasi lengkap; final audit tidak memiliki temuan penghalang.
 
-Serde, TOML, dan library direktori platform masih harus dievaluasi berdasarkan kebutuhan; jangan menambah dependency sebelum persetujuan implementasi. Tokio tidak otomatis diperlukan. Tidak termasuk fase ini: downloader, converter, compressor, AI Image Enhancer, batch processing, update manager, installer, dan GUI/TUI. Rincian desain dan batas fase ada di [ARCHITECTURE.md](ARCHITECTURE.md) dan [ROADMAP.md](ROADMAP.md).
+Serde 1.0.230 telah dievaluasi dan dipilih untuk derive model; versi tersebut mendukung MSRV Rust 1.85 dan berlisensi MIT atau Apache-2.0. TOML dan library direktori platform belum ditambahkan karena belum diperlukan untuk model/default. Tokio tidak otomatis diperlukan. Tidak termasuk fase ini: downloader, converter, compressor, AI Image Enhancer, batch processing, update manager, installer, dan GUI/TUI. Rincian desain dan batas fase ada di [ARCHITECTURE.md](ARCHITECTURE.md) dan [ROADMAP.md](ROADMAP.md).
 
 ## Update GitHub
 

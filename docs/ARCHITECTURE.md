@@ -1,6 +1,6 @@
 # Arsitektur yang Direncanakan
 
-**Status:** Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan serta diuji. Command `config` dan `doctor` terdaftar dengan placeholder; Configuration Engine dan System Diagnostics belum tersedia. Bagian berikut tetap mencatat rancangan fase lanjutan.
+**Status:** Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan serta diuji. Model dan default konfigurasi Fase 02.3.1 telah tersedia di `ra-core`; loader/merge Configuration Engine, command `config`, dan System Diagnostics belum tersedia. Bagian berikut tetap mencatat rancangan fase lanjutan.
 
 ## Repository proyek
 
@@ -41,7 +41,7 @@ Port adapter: HTTP, FFmpeg/yt-dlp, ONNX, filesystem, konfigurasi
 Sistem lokal / engine terdeteksi dan tervalidasi
 ```
 
-Clap digunakan oleh CLI; Anyhow membungkus error pada entry point; Thiserror menyediakan error domain core; Tracing dan tracing-subscriber menyediakan diagnostik. Tokio/Reqwest, Indicatif, Serde/TOML tetap direncanakan untuk fase fitur yang memerlukannya. Versi dependency dikunci di `Cargo.lock` dan dikelola terpusat melalui root workspace.
+Clap digunakan oleh CLI; Anyhow membungkus error pada entry point; Thiserror menyediakan error domain core; Tracing dan tracing-subscriber menyediakan diagnostik. Serde 1.0.230 dengan derive digunakan untuk model konfigurasi. TOML dan library direktori platform belum ditambahkan; Tokio/Reqwest dan Indicatif tetap menunggu fase yang memerlukannya. Versi dependency dikunci di `Cargo.lock` dan dikelola terpusat melalui root workspace.
 
 ## Rancangan Fase 02 — CLI Engine
 
@@ -114,7 +114,7 @@ Storage
   source: DEFAULT
 ```
 
-Serde, TOML, dan library direktori platform masih harus dievaluasi. Jangan menambah dependency sebelum persetujuan implementasi. Tokio tidak menjadi kebutuhan otomatis untuk fase ini.
+Serde 1.0.230 dipilih setelah evaluasi kebutuhan model, MSRV Rust 1.85, lisensi MIT/Apache-2.0, dan status pemeliharaan; fitur `derive` mendukung serialisasi/deserialisasi model. TOML dan library direktori platform belum diperlukan pada tahap model/default dan ditunda sampai tahap loader atau lokasi.
 
 ### Error, logging, dan diagnostics
 
