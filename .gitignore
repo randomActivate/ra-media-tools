@@ -1,0 +1,11 @@
+# Mengabaikan artefak hasil kompilasi Cargo.
+/target/
+# Mengabaikan keluaran paket lokal jika kelak dibuat.
+/dist/
+# Mengabaikan file lingkungan yang berpotensi berisi rahasia.
+.env
+.env.*
+# Mengizinkan contoh konfigurasi aman yang tidak berisi nilai rahasia.
+!.env.example
+# Mengabaikan log runtime lokal.
+*.log

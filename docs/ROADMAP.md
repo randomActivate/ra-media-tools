@@ -1,19 +1,19 @@
 # Roadmap
 
-Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) (Public, branch utama `main`, remote `origin`). Dokumentasi awal telah di-push; belum ada implementasi atau release binary.
+Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) (Public, branch utama `main`, remote `origin`). Remote `main` memuat dokumentasi awal. Implementasi Fase 01 di workspace lokal telah diverifikasi dan menunggu review; belum ada release binary.
 
 Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
 Roadmap ini hanya rencana. Setiap fase memerlukan persetujuan sebelum mulai; kriteria berikut adalah gerbang penerimaan, bukan klaim bahwa pekerjaan telah selesai. Pengujian dan dokumentasi tiap fase wajib mengikuti scope yang disepakati.
 
-## Fase 01 — Project Foundation
+## Fase 01 — Project Foundation (selesai)
 
 - **Tujuan:** menyiapkan workspace, aturan, dokumentasi, dan baseline kualitas.
-- **Ruang lingkup/tugas:** Cargo workspace dan executable minimal `ra` setelah fase disetujui; struktur modul minimum; metadata proyek dan keputusan TBD tetap jelas.
-- **Penerimaan:** struktur tervalidasi, `ra --help`/`ra version` sesuai rancangan, tidak ada fitur media palsu, dokumentasi pembangunan tersedia.
-- **Pengujian:** pemeriksaan format, lint dan test workspace sesuai konfigurasi yang dipilih; hasil dicatat.
-- **Dokumentasi:** README, spec, architecture, development, roadmap diperbarui.
-- **Risiko/dependensi:** keputusan MSRV/toolchain dan dependency belum ditetapkan.
+- **Hasil:** workspace `ra-cli` + `ra-core`, Rust Stable, executable `ra`, Clap help/version, logging/error dasar, unit dan integration test, serta CI Linux.
+- **Penerimaan:** `ra --help`, `ra --version`, dan `ra version` berfungsi; fitur media tidak diklaim; petunjuk developer tersedia.
+- **Pengujian Linux x86_64:** `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `cargo build --workspace`, dan `cargo build --release` lulus.
+- **Dokumentasi:** README, spec, architecture, development, dan roadmap diperbarui.
+- **Batas:** belum ada fitur media, model AI, update manager, installer, atau release binary.
 
 ## Fase 02 — CLI Engine
 

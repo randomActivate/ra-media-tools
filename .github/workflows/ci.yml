@@ -1,0 +1,47 @@
+name: CI
+
+# Menjalankan pemeriksaan pada perubahan branch utama dan pull request menuju branch utama.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Membatasi akses token workflow hanya untuk membaca source repository.
+permissions:
+  contents: read
+
+# Menguji semua target pada Linux tanpa menambahkan workflow rilis/distribusi.
+jobs:
+  linux:
+    name: Linux checks
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v7.0.1; SHA 3d3c42e5aac5ba805825da76410c181273ba90b1 diverifikasi dari tag resmi.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # dtolnay/rust-toolchain v1; SHA d915a31d3cb64096b97269d1c7dd6373c82e7d31 diverifikasi dari tag resmi.
+      - name: Install Rust Stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          # Meminta kanal Rust Stable yang ditetapkan oleh rust-toolchain.toml.
+          toolchain: stable
+          # Memasang komponen yang diperlukan oleh langkah format dan lint.
+          components: rustfmt, clippy
+
+      # Memastikan source konsisten dengan rustfmt tanpa mengubahnya.
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      # Menolak lint warning pada semua target workspace.
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # Menjalankan unit dan integration test semua anggota workspace.
+      - name: Run tests
+        run: cargo test --workspace
+
+      # Memastikan seluruh workspace dapat dibangun pada runner Linux.
+      - name: Build workspace
+        run: cargo build --workspace

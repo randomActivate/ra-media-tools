@@ -1,0 +1,5 @@
+[toolchain]
+# Mengikuti rilis Rust Stable agar pengembangan dan CI memakai kanal yang sama.
+channel = "stable"
+# Memastikan pemeriksaan format dan lint tersedia pada mesin developer.
+components = ["rustfmt", "clippy"]

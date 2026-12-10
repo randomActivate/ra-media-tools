@@ -1,0 +1,13 @@
+[package]
+# Menamai library domain dasar yang digunakan oleh aplikasi CLI.
+name = "ra-core"
+# Mengambil metadata versi dan edition dari root workspace.
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Menghasilkan tipe error domain dengan implementasi standar.
+thiserror.workspace = true
+# Menulis event diagnostik tanpa merekam input rahasia.
+tracing.workspace = true

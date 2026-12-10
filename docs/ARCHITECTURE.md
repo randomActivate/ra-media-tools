@@ -1,6 +1,6 @@
 # Arsitektur yang Direncanakan
 
-**Status:** rancangan konseptual. Tidak ada workspace, crate, atau source code yang dibuat dalam tahap dokumentasi awal.
+**Status:** rancangan arsitektur berlanjut. Perubahan lokal Fase 01 menambahkan Cargo Workspace dengan crate CLI dan core; modul media lain tetap berupa rencana. Perubahan lokal ini belum di-commit atau di-push.
 
 ## Repository proyek
 
@@ -18,25 +18,14 @@ Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
 ## Batas modul yang direncanakan
 
-Susunan kandidat workspace (bukan keputusan implementasi final):
+Anggota Cargo Workspace yang sudah dibuat:
 
 ```text
-apps/ra-cli/          parsing Clap dan antarmuka terminal
-crates/ra-core/       use case dan orkestrasi
-crates/ra-downloader/ unduhan HTTP dan adapter platform
-crates/ra-converter/  orkestrasi konversi
-crates/ra-compressor/ kebijakan kompresi
-crates/ra-enhancer/   inferensi/model gambar
-crates/ra-media/      tipe dan operasi media bersama
-crates/ra-metadata/   pembacaan metadata
-crates/ra-batch/      antrean dan status batch
-crates/ra-config/     TOML dan lokasi konfigurasi
-crates/ra-dependency/ deteksi/verifikasi engine
-crates/ra-filesystem/ path, output aman, temporary
-crates/ra-common/     tipe/error lintas modul yang benar-benar umum
+apps/ra-cli/  parsing Clap, logging terminal, dan dispatch command
+crates/ra-core/  pemformatan informasi aplikasi dan error domain dasar
 ```
 
-Direktori rencana lain: `models/`, `packaging/{linux,windows,macos,termux,homebrew}/`, `scripts/`, `docs/`, `tests/`, `.github/{workflows,ISSUE_TEMPLATE}/`. Tidak perlu membuat semua direktori sampai fase terkait disetujui.
+Downloader, converter, compressor, enhancer, metadata, batch, konfigurasi, dependency, filesystem, dan media belum dibuat sebagai crate. Tambahkan pemisahan tersebut hanya saat fase terkait disetujui dan tanggung jawabnya jelas. Direktori packaging dan models juga belum dibuat.
 
 ## Alur lapisan
 
@@ -52,7 +41,7 @@ Port adapter: HTTP, FFmpeg/yt-dlp, ONNX, filesystem, konfigurasi
 Sistem lokal / engine terdeteksi dan tervalidasi
 ```
 
-Tokio/Reqwest direncanakan untuk operasi async/network; Indicatif untuk progress. Serde/TOML untuk konfigurasi, Tracing untuk log tanpa rahasia, Anyhow untuk konteks aplikasi, Thiserror untuk error domain. Pemilihan dan versi final dependency TBD sampai evaluasi fase implementasi.
+Clap digunakan oleh CLI; Anyhow membungkus error pada entry point; Thiserror menyediakan error domain core; Tracing dan tracing-subscriber menyediakan diagnostik. Tokio/Reqwest, Indicatif, Serde/TOML tetap direncanakan untuk fase fitur yang memerlukannya. Versi dependency dikunci di `Cargo.lock` dan dikelola terpusat melalui root workspace.
 
 ## Downloader dan koneksi
 

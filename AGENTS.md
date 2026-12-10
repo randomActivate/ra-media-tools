@@ -18,6 +18,8 @@ RA Media Tools adalah CLI lintas platform berbahasa Rust dengan executable `ra`,
 ## Aturan kerja
 
 - Gunakan Rust Stable dan konvensi idiomatis Rust, termasuk `snake_case` untuk fungsi dan variabel.
+- Utamakan bahasa Indonesia untuk identifier internal, parameter, field, konstanta, modul internal, komentar, dan dokumentasi kode; nama crate/API/identifier eksternal mengikuti konvensi ekosistem Rust.
+- Komentari setiap baris logika Rust dengan komentar bahasa Indonesia yang menjelaskan tujuan/alasan; satu komentar blok boleh menjelaskan deklarasi atau boilerplate terkait. Dokumentasikan modul, fungsi, struct, dan enum penting.
 - Utamakan modular monolith dalam Cargo workspace monorepo. Jangan membuat microservices.
 - Jangan menyebut fitur tersedia atau format didukung sebelum implementasi dan pengujian selesai.
 - Jaga file sumber: jangan menimpanya atau menghapusnya otomatis. Hindari overwrite; gunakan nama tujuan baru saat terjadi benturan.
@@ -32,7 +34,7 @@ RA Media Tools adalah CLI lintas platform berbahasa Rust dengan executable `ra`,
 
 ## Status fondasi
 
-Fondasi dokumentasi dan integrasi repository GitHub sudah selesai; belum ada source code, Cargo workspace/crate, dependency, engine, atau model. Jangan memulai Fase 01 atau fase berikutnya sebelum pengguna menyetujuinya.
+Fondasi dokumentasi, integrasi repository, dan Fase 01 — Project Foundation sudah selesai serta diverifikasi. Jangan memulai fase berikutnya sebelum pengguna menyetujuinya.
 
 ## Dokumentasi terminal
 

@@ -1,0 +1,27 @@
+[workspace]
+# Mendaftarkan dua crate awal yang memiliki tanggung jawab terpisah.
+members = ["apps/ra-cli", "crates/ra-core"]
+# Memilih CLI sebagai target default agar `cargo build --release` menghasilkan executable `ra`.
+default-members = ["apps/ra-cli"]
+# Menggunakan resolver workspace modern yang sesuai dengan edition 2024.
+resolver = "3"
+
+[workspace.package]
+# Menetapkan satu versi awal untuk semua crate internal.
+version = "0.1.0"
+# Menggunakan edition Rust stabil terbaru yang telah tersedia.
+edition = "2024"
+# Menetapkan MSRV minimum yang diperlukan oleh edition 2024.
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Menggunakan Clap derive untuk parsing CLI deklaratif.
+clap = { version = "4.5", features = ["derive"] }
+# Menggunakan Anyhow untuk menambahkan konteks pada error di batas aplikasi.
+anyhow = "1.0"
+# Menggunakan Thiserror untuk error domain yang dapat dikenali pemanggil.
+thiserror = "2.0"
+# Menggunakan facade tracing untuk event diagnostik tanpa data sensitif.
+tracing = "0.1"
+# Menggunakan subscriber format dan filter environment untuk logging terminal.
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

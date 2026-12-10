@@ -1,6 +1,6 @@
 # RA Media Tools — Spesifikasi Proyek
 
-**Status:** rancangan awal; tidak ada fitur aplikasi yang diimplementasikan atau diuji pada tahap dokumentasi ini.
+**Status:** fondasi CLI Fase 01 telah diimplementasikan dan diverifikasi. Kapabilitas media di bawah ini belum diimplementasikan atau diuji.
 
 ## Identitas
 
@@ -14,7 +14,7 @@
 | Repository resmi | [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) |
 | Visibility | Public |
 | Branch utama / remote | `main` / `origin` |
-| Status repository | Dokumentasi awal telah di-push; belum ada source code atau release aplikasi |
+| Status repository | Remote `main` memuat dokumentasi awal; fondasi CLI Fase 01 tersedia lokal dan menunggu review, belum ada release aplikasi |
 | Lisensi, model bisnis, signing key, detail kebijakan distribusi | TBD |
 
 ## Platform
@@ -71,7 +71,7 @@ Jangan hapus file asli atau menimpa hasil tanpa izin. Beri nama baru saat bentro
 
 ## Rancangan CLI
 
-Perintah yang direncanakan (belum tersedia): `ra download`, `convert`, `compress`, `enhance`, `batch`, `info`, `merge`, `split`, `config`, `doctor`, `models`, `update`, `version`, `changelog`, `help`. Contoh rancangan: `ra download "URL" --connections 8`, `ra convert video.mp4 --to mp3`, `ra compress foto.png --mode lossless`, `ra enhance foto.jpg --scale 2`, `ra doctor`, `ra update --check`, `ra models list`. Semua contoh adalah desain antarmuka, bukan klaim fungsi; lihat repository resmi [RA Media Tools](https://github.com/randomActivate/ra-media-tools).
+Perintah yang telah tersedia dan diuji pada Fase 01: `ra --help`, `ra --version`, dan `ra version`. Perintah yang masih direncanakan dan belum tersedia: `ra download`, `ra convert`, `ra compress`, `ra enhance`, `ra batch`, `ra info`, `ra merge`, `ra split`, `ra config`, `ra doctor`, `ra models`, `ra update`, dan `ra changelog`. Contoh rancangan: `ra download "URL" --connections 8`, `ra convert video.mp4 --to mp3`, `ra compress foto.png --mode lossless`, `ra enhance foto.jpg --scale 2`, `ra doctor`, `ra update --check`, `ra models list`. Contoh rancangan bukan klaim fungsi; lihat repository resmi [RA Media Tools](https://github.com/randomActivate/ra-media-tools).
 
 ## Update GitHub
 

@@ -1,0 +1,23 @@
+[package]
+# Menamai package CLI sementara executable-nya ditetapkan sebagai `ra`.
+name = "ra-cli"
+# Mengambil metadata versi dan edition dari root workspace.
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+# Menetapkan nama executable publik yang dihasilkan Cargo.
+name = "ra"
+# Menggunakan entry point CLI yang memisahkan parsing dari core.
+path = "src/main.rs"
+
+[dependencies]
+# Menggunakan parser CLI beserta derive macro-nya.
+clap.workspace = true
+# Menyajikan error aplikasi dengan konteks pada entry point.
+anyhow.workspace = true
+# Menginisialisasi subscriber terminal dan filter RUST_LOG.
+tracing-subscriber.workspace = true
+# Menggunakan crate core untuk operasi aplikasi yang bukan tanggung jawab parsing.
+ra-core = { path = "../../crates/ra-core" }
