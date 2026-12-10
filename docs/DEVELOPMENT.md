@@ -50,11 +50,29 @@ Fase 02 belum diimplementasikan. Sebelum mulai, pastikan persetujuan pengguna da
 
 Configuration Engine yang direncanakan menggabungkan nilai per field dengan prioritas default aplikasi → TOML → environment variables → CLI. Environment variables yang ditetapkan: `RA_GENERAL_LOG_LEVEL` dan `RA_STORAGE_OUTPUT_DIRECTORY`. CLI hanya berlaku pada proses berjalan dan tidak menulis balik file.
 
-File konfigurasi yang tidak tersedia memakai default. File yang tersedia tetapi TOML-nya rusak menghentikan aplikasi (STOP/FAIL-SAFE), menampilkan error konfigurasi yang jelas, mempertahankan file asli, dan tidak fallback atau memperbaikinya otomatis. Lokasi config mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_CONFIG_HOME` hanya jika nilainya tidak kosong, berupa path absolut, dan valid menurut aturan path platform; jika tidak, gunakan `~/.config/ra-media-tools/config.toml`. Validitas serta perilaku path tetap harus diuji pada implementasi.
+Pemetaan error baca config: file tidak ditemukan memakai default; TOML malformed atau nilai konfigurasi invalid menghentikan command dengan kode `3`; permission denied atau I/O error lain menghentikan command dengan kode `1`. Jangan fallback diam-diam jika file ada tetapi gagal dibaca, dan jangan mengubah, menghapus, atau memperbaiki file otomatis. Command normal yang membutuhkan konfigurasi berhenti saat terjadi error. `ra config validate` tetap mendiagnosis: malformed/nilai invalid menghasilkan `3`, permission/I/O menghasilkan `1`. `ra doctor` tetap menjalankan pemeriksaan independen; konfigurasi invalid menghasilkan `3` yang diprioritaskan, sedangkan permission/I/O menghasilkan `1`. Lokasi config mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_CONFIG_HOME` hanya jika nilainya tidak kosong, absolut, dan valid menurut aturan platform; jika tidak, gunakan `~/.config/ra-media-tools/config.toml`.
 
-Path output yang direncanakan mendukung absolut, `~` di awal, dan relatif terhadap home directory. Resolusi tidak memakai shell expansion dan membaca konfigurasi tidak membuat direktori. `config init` harus tidak menimpa file, aman terhadap pembuatan bersamaan, serta tidak meninggalkan file parsial jika penulisan gagal.
+Path output menerima absolut yang valid, `~` yang diekspansi hanya di awal, dan relatif terhadap home directory. Komponen `..` diperbolehkan sesuai semantik OS dan dinormalisasi konsisten; symlink mengikuti semantik filesystem OS. Path invalid menghasilkan error konfigurasi `3`. Jangan gunakan shell expansion atau membuat direktori saat membaca config; membaca juga tidak mengubah/menghapus target symlink. Normalisasi leksikal tidak menjamin keamanan terhadap symlink/race.
 
-Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`; default `warn`; output ke `stderr`; informasi sensitif tidak dicatat. Exit code membedakan sintaks/penggunaan CLI dari nilai konfigurasi invalid: `0` proses berhasil; `1` kesalahan aplikasi/sistem; `2` kesalahan sintaks/penggunaan CLI, misalnya argumen wajib tidak diberikan atau opsi tidak dikenal; `3` kesalahan konfigurasi, termasuk TOML rusak/tidak valid, nilai environment variable invalid, atau nilai konfigurasi dari argumen CLI invalid. Kesalahan sintaks/penggunaan berkode `2`; nilai konfigurasi yang gagal validasi berkode `3`. `doctor` wajib dan mengelompokkan pemeriksaan `Required`, `Optional`, serta `Feature-dependent`, tanpa false failure dari dependency opsional yang tidak diperlukan.
+`config init` tidak menimpa file, membuat file secara atomik, aman terhadap proses bersamaan, mencegah file parsial, tidak menimpa target symlink secara tidak sengaja, dan memverifikasi target dengan aman dari race. Linux/macOS memakai permission `0600`; Windows mengikuti ACL keamanan direktori pengguna. Implementasi harus memakai mekanisme native yang sesuai OS, bukan mengasumsikan teknik yang identik.
+
+`ra config show` menampilkan konfigurasi efektif dan sumber tiap nilai (`DEFAULT`, `TOML`, `ENVIRONMENT`, `CLI`), menyamarkan nilai sensitif, tidak menampilkan credential/token/cookie/secret secara langsung, serta tidak mengubah file. Contoh:
+
+```text
+General
+  log_level: warn
+  source: TOML
+
+Storage
+  output_directory: ~/RA Media Tools
+  source: DEFAULT
+```
+
+Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`; default `warn`; output ke `stderr`; informasi sensitif tidak dicatat. Exit code umum: `0` berhasil; `1` kesalahan aplikasi/sistem; `2` sintaks/penggunaan CLI (argumen wajib hilang atau opsi tidak dikenal); `3` konfigurasi invalid, termasuk TOML, environment variable, dan nilai konfigurasi CLI. Nilai konfigurasi CLI yang invalid berkode `3`, bukan error sintaks `2`.
+
+`doctor` wajib dengan kategori `Required`, `Optional`, `Feature-dependent` dan status `PASS`, `WARN`, `FAIL`, `SKIP`. `WARN` tidak menggagalkan aplikasi; optional dependency tak tersedia menghasilkan `WARN`; fitur tidak aktif menghasilkan `SKIP`. `FAIL` untuk pemeriksaan sistem wajib menghasilkan kode `1`; konfigurasi malformed/invalid menghasilkan kode `3` yang diprioritaskan; permission/I/O error saat membaca konfigurasi menghasilkan kode `1`; kode `0` hanya jika tidak ada pemeriksaan wajib gagal atau error pembacaan konfigurasi. Kesalahan sintaks/penggunaan CLI tetap `2`.
+
+`config validate` saat TOML rusak menampilkan error lalu keluar `3`; command normal yang membutuhkan konfigurasi berhenti tanpa fallback. `doctor` tetap melaporkan pemeriksaan lain yang independen dari konfigurasi.
 
 Serde, TOML, dan library direktori platform masih kandidat evaluasi. Jangan menambahkan dependency sebelum persetujuan implementasi; Tokio tidak otomatis diperlukan.
 

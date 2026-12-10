@@ -90,9 +90,23 @@ Lokasi konfigurasi mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_C
 | macOS | `~/Library/Application Support/RA Media Tools/config.toml` |
 | Termux | `$XDG_CONFIG_HOME/ra-media-tools/config.toml`, atau `~/.config/ra-media-tools/config.toml` jika XDG tidak valid/tersedia |
 
-File konfigurasi yang tidak tersedia berarti gunakan default aplikasi. Jika file tersedia tetapi TOML rusak/tidak valid, gunakan STOP/FAIL-SAFE: hentikan aplikasi dengan pesan error konfigurasi yang jelas, pertahankan file asli, jangan fallback ke default, dan jangan memperbaiki atau menimpa otomatis.
+Pemetaan error pembacaan konfigurasi: file tidak ditemukan berarti gunakan default aplikasi; TOML malformed atau nilai konfigurasi tidak valid berarti berhenti dengan exit code `3`; permission denied atau I/O error lain saat membaca berarti berhenti dengan exit code `1`. Jangan pernah fallback diam-diam ke default ketika file yang ada gagal dibaca. Command normal yang membutuhkan konfigurasi harus berhenti pada error, dan file konfigurasi tidak boleh diubah, dihapus, atau diperbaiki otomatis. `ra config validate` tetap mendiagnosis error: malformed/nilai invalid berkode `3`, sedangkan permission/I/O error berkode `1`. `ra doctor` tetap menjalankan pemeriksaan lain yang independen; konfigurasi invalid menghasilkan kode `3`, sementara permission/I/O error menghasilkan kode `1` kecuali ada error konfigurasi berkode `3` yang diprioritaskan.
 
-Path output mendukung path absolut, `~` pada awal path, dan path relatif yang diselesaikan terhadap home directory. Resolusi dilakukan aplikasi tanpa shell expansion. Membaca konfigurasi tidak boleh membuat direktori secara diam-diam. `config init` tidak boleh menimpa file, harus aman terhadap proses pembuatan bersamaan, dan harus mencegah file parsial bila penulisan gagal.
+Path output menerima path absolut yang valid, `~` yang hanya diekspansi di awal path, dan path relatif terhadap home directory. Komponen `..` diperbolehkan sesuai semantik OS dan dinormalisasi konsisten; symlink mengikuti semantik filesystem OS. Jangan memakai shell expansion. Validasi path gagal menghasilkan error konfigurasi. Membaca konfigurasi tidak membuat direktori dan tidak mengubah atau menghapus target symlink. Normalisasi leksikal saja tidak menjamin keamanan terhadap symlink atau race condition.
+
+`ra config init` tidak boleh menimpa file, harus membuat file secara atomik, aman terhadap proses bersamaan, menghindari file parsial jika penulisan gagal, dan tidak menimpa target symlink secara tidak sengaja. Kondisi target harus diperiksa dengan aman terhadap race condition. Gunakan mekanisme native filesystem sesuai platform; jangan menganggap satu teknik berlaku sama di semua OS. Linux/macOS memakai permission file `0600`; Windows mengikuti ACL keamanan direktori pengguna.
+
+`ra config show` menampilkan konfigurasi efektif dan sumber setiap nilai (`DEFAULT`, `TOML`, `ENVIRONMENT`, atau `CLI`), menyamarkan nilai sensitif, tidak menampilkan credential/token/cookie/secret, dan tidak mengubah file. Contoh:
+
+```text
+General
+  log_level: warn
+  source: TOML
+
+Storage
+  output_directory: ~/RA Media Tools
+  source: DEFAULT
+```
 
 Serde, TOML, dan library direktori platform masih harus dievaluasi. Jangan menambah dependency sebelum persetujuan implementasi. Tokio tidak menjadi kebutuhan otomatis untuk fase ini.
 
@@ -100,7 +114,9 @@ Serde, TOML, dan library direktori platform masih harus dievaluasi. Jangan menam
 
 Exit code membedakan kesalahan penggunaan dari nilai konfigurasi yang tidak valid: `0` berarti proses berhasil; `1` berarti kesalahan aplikasi atau sistem; `2` berarti kesalahan sintaks/penggunaan CLI, termasuk argumen wajib yang tidak diberikan atau opsi yang tidak dikenal; `3` berarti kesalahan konfigurasi, termasuk TOML rusak/tidak valid, nilai environment variable tidak valid, atau nilai konfigurasi dari argumen CLI tidak valid. Kesalahan sintaks/penggunaan tetap berkode `2`; nilai konfigurasi yang gagal validasi berkode `3`. Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`; default level `warn`; keluaran ke `stderr`; data sensitif tidak dicatat.
 
-`doctor` wajib dan mengelompokkan pemeriksaan sebagai `Required`, `Optional`, atau `Feature-dependent`. Pemeriksaan optional atau yang hanya relevan untuk fitur tertentu tidak boleh menyebabkan false failure ketika dependency/fitur tersebut tidak dibutuhkan.
+`doctor` wajib dan mengelompokkan pemeriksaan sebagai `Required`, `Optional`, atau `Feature-dependent`. Status hasilnya: `PASS` (berhasil), `WARN` (perlu perhatian tetapi tidak menggagalkan aplikasi), `FAIL` (pemeriksaan wajib gagal), dan `SKIP` (tidak relevan/fitur tidak aktif). Dependency optional yang tidak tersedia menghasilkan `WARN`; feature-dependent yang tidak aktif menghasilkan `SKIP`.
+
+`doctor` keluar dengan `0` jika tidak ada pemeriksaan wajib yang gagal atau error pembacaan konfigurasi, `1` jika pemeriksaan sistem wajib gagal atau konfigurasi tidak dapat dibaca karena permission/I/O error, dan `3` jika konfigurasi malformed/invalid. Kode `3` diprioritaskan atas kode `1`. Kesalahan sintaks/penggunaan CLI tetap berkode `2`.
 
 Fase 02 menargetkan Linux x86_64 terlebih dahulu. Perilaku Windows, macOS, dan Termux tetap harus divalidasi sebelum mengklaim dukungan.
 

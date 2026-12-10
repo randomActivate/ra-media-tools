@@ -111,13 +111,29 @@ Lokasi konfigurasi mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_C
 | macOS | `~/Library/Application Support/RA Media Tools/config.toml` |
 | Termux | `$XDG_CONFIG_HOME/ra-media-tools/config.toml`, atau `~/.config/ra-media-tools/config.toml` jika XDG tidak valid/tersedia |
 
-Jika file konfigurasi tidak tersedia, gunakan default aplikasi. Jika tersedia tetapi TOML rusak/tidak valid, hentikan aplikasi dengan error konfigurasi yang jelas; pertahankan file asli, jangan fallback ke default, dan jangan memperbaiki atau menimpa otomatis (STOP/FAIL-SAFE). Path output menerima absolut, `~` di awal path, atau relatif yang diselesaikan terhadap home directory; jangan memakai shell expansion. Membaca konfigurasi tidak boleh membuat folder.
+Pemetaan error baca konfigurasi: file tidak ditemukan berarti gunakan default aplikasi; TOML malformed atau nilai konfigurasi tidak valid berarti hentikan proses dengan exit code `3`; permission denied atau I/O error lain saat membaca berarti hentikan proses dengan exit code `1`. Jangan fallback diam-diam ke default jika file konfigurasi ada tetapi gagal dibaca. Command normal yang membutuhkan konfigurasi harus berhenti saat terjadi error; jangan mengubah, menghapus, atau memperbaiki file konfigurasi secara otomatis. `ra config validate` tetap mendiagnosis error: TOML malformed/nilai invalid berkode `3`, permission/I/O error berkode `1`. `ra doctor` tetap menjalankan pemeriksaan independen; konfigurasi invalid berkode `3` dan diprioritaskan, sedangkan permission/I/O error berkode `1` kecuali ditemukan error konfigurasi berkode `3`.
 
-`config init` tidak boleh menimpa file, harus aman bila beberapa proses membuat konfigurasi bersamaan, dan harus menghindari file parsial jika penulisan gagal. `doctor` wajib dan mengelompokkan pemeriksaan `Required`, `Optional`, dan `Feature-dependent`; dependency opsional yang tidak dibutuhkan tidak boleh menghasilkan false failure.
+Path output menerima path absolut yang valid, `~` yang hanya diekspansi di awal path, atau path relatif terhadap home directory. Komponen `..` diperbolehkan menurut semantik OS dan dinormalisasi konsisten; symlink mengikuti semantik filesystem OS. Path tidak valid adalah error konfigurasi berkode `3`. Jangan memakai shell expansion, jangan membuat direktori output saat membaca konfigurasi, dan jangan mengubah/menghapus target symlink. Normalisasi leksikal tidak dengan sendirinya menjamin keamanan terhadap symlink atau race condition.
+
+`config init` tidak boleh menimpa file yang sudah ada, harus membuat file secara atomik, aman terhadap proses bersamaan, mencegah file parsial, tidak menimpa target symlink secara tidak sengaja, dan memeriksa target dengan aman terhadap race condition. Gunakan mekanisme native filesystem sesuai platform. Linux/macOS menggunakan permission `0600`; Windows mengikuti ACL keamanan direktori pengguna. Jangan menganggap teknik filesystem tunggal berlaku identik di semua OS.
+
+`ra config show` menampilkan konfigurasi efektif setelah merge dan sumber tiap nilai (`DEFAULT`, `TOML`, `ENVIRONMENT`, `CLI`); nilai sensitif disamarkan dan credential/token/cookie/secret tidak ditampilkan langsung. Command ini tidak mengubah file. Contoh output:
+
+```text
+General
+  log_level: warn
+  source: TOML
+
+Storage
+  output_directory: ~/RA Media Tools
+  source: DEFAULT
+```
+
+`doctor` wajib dengan kategori pemeriksaan `Required`, `Optional`, dan `Feature-dependent`. Status hasil: `PASS` berhasil, `WARN` perlu perhatian tanpa menggagalkan aplikasi, `FAIL` pemeriksaan wajib gagal, dan `SKIP` tidak relevan/fitur tidak aktif. Dependency optional yang tidak tersedia menghasilkan `WARN`; fitur yang tidak aktif menghasilkan `SKIP`. Exit code doctor `0` jika tidak ada pemeriksaan wajib gagal atau error pembacaan konfigurasi, `1` jika pemeriksaan sistem wajib gagal atau permission/I/O error saat membaca konfigurasi, dan `3` jika konfigurasi malformed/invalid; kode `3` diprioritaskan atas kode `1`.
 
 Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`, dengan default `warn`, diarahkan ke `stderr`, serta tidak merekam informasi sensitif. Exit code membedakan kesalahan sintaks/penggunaan dari nilai konfigurasi yang tidak valid: `0` proses berhasil; `1` kesalahan aplikasi atau sistem; `2` kesalahan sintaks/penggunaan CLI, termasuk argumen wajib yang tidak diberikan atau opsi tidak dikenal; `3` kesalahan konfigurasi, termasuk TOML rusak/tidak valid, nilai environment variable tidak valid, atau nilai konfigurasi dari argumen CLI tidak valid. Kesalahan sintaks/penggunaan CLI berkode `2`; nilai konfigurasi yang gagal validasi berkode `3`.
 
-Kriteria penerimaan: command tree konsisten; konfigurasi default tersedia; TOML dapat dibaca dan divalidasi; penggabungan per field dan prioritas benar; konfigurasi rusak mengikuti STOP/FAIL-SAFE; `config init` aman; `config show` dan `config path` berfungsi; `doctor` memeriksa kondisi sistem; logging aman; exit code konsisten; seluruh tes dan CI lulus; dokumentasi lengkap; final audit tidak memiliki temuan penghalang.
+Kriteria penerimaan: command tree konsisten; konfigurasi default tersedia; TOML dapat dibaca dan divalidasi; penggabungan per field dan prioritas benar; command normal mengikuti STOP/FAIL-SAFE; `config validate`/`doctor` tetap mendiagnosis konfigurasi rusak dengan kode `3`; `config init` atomik, tidak menimpa, dan aman terhadap race/symlink; `config show` menampilkan sumber serta menyamarkan nilai sensitif; `config path` bekerja; status doctor dan exit code konsisten; logging aman; seluruh tes dan CI lulus; dokumentasi lengkap; final audit tidak memiliki temuan penghalang.
 
 Serde, TOML, dan library direktori platform masih harus dievaluasi berdasarkan kebutuhan; jangan menambah dependency sebelum persetujuan implementasi. Tokio tidak otomatis diperlukan. Tidak termasuk fase ini: downloader, converter, compressor, AI Image Enhancer, batch processing, update manager, installer, dan GUI/TUI. Rincian desain dan batas fase ada di [ARCHITECTURE.md](ARCHITECTURE.md) dan [ROADMAP.md](ROADMAP.md).
 
