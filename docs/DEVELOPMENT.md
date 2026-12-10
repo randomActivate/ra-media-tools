@@ -1,6 +1,6 @@
 # Panduan Pengembangan
 
-Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Workspace Fase 01, CLI `ra`, crate core, dan CI Linux telah dibuat. Fitur media dan binary yang diterbitkan melalui GitHub Release belum tersedia.
+Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Fase 01 — Project Foundation telah di-commit dan di-push. Fase 02 masih dalam tahap persiapan dokumentasi; implementasinya belum dimulai. Fitur media dan binary yang diterbitkan melalui GitHub Release belum tersedia.
 
 Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
@@ -43,6 +43,22 @@ Workflow CI mem-pin action ke full commit SHA. Pin saat ini: [actions/checkout v
 Untuk memperbarui action, pilih versi rilis dari repository resmi pemilik action, periksa catatan rilis dan source pada commit yang dituju, lalu pastikan tag resmi menunjuk ke commit tersebut. Salin full SHA 40 karakter dari repository yang sama; jangan mengambil SHA dari fork atau menebaknya. Ubah referensi `uses` ke SHA penuh dan pertahankan komentar versi. Tinjau diff/source, pertahankan izin minimum `contents: read`, lalu jalankan workflow CI dan tinjau hasilnya sebelum merge.
 
 Rujukan: [GitHub Docs — secure use of third-party actions](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions), [actions/checkout tag v7.0.1](https://github.com/actions/checkout/tree/3d3c42e5aac5ba805825da76410c181273ba90b1), dan [commit sumber dtolnay/rust-toolchain yang terverifikasi](https://github.com/dtolnay/rust-toolchain/tree/d915a31d3cb64096b97269d1c7dd6373c82e7d31).
+
+## Persiapan pengembangan Fase 02
+
+Fase 02 belum diimplementasikan. Sebelum mulai, pastikan persetujuan pengguna dan baca keputusan serta kriteria penerimaan di [PROJECT_SPEC.md](PROJECT_SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md), dan [ROADMAP.md](ROADMAP.md). Targetnya Linux x86_64 dengan Rust Stable dan Cargo Workspace yang ada; pertahankan modular monolith.
+
+Configuration Engine yang direncanakan menggabungkan nilai per field dengan prioritas default aplikasi → TOML → environment variables → CLI. Environment variables yang ditetapkan: `RA_GENERAL_LOG_LEVEL` dan `RA_STORAGE_OUTPUT_DIRECTORY`. CLI hanya berlaku pada proses berjalan dan tidak menulis balik file.
+
+File konfigurasi yang tidak tersedia memakai default. File yang tersedia tetapi TOML-nya rusak menghentikan aplikasi (STOP/FAIL-SAFE), menampilkan error konfigurasi yang jelas, mempertahankan file asli, dan tidak fallback atau memperbaikinya otomatis. Lokasi config mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_CONFIG_HOME` hanya jika nilainya tidak kosong, berupa path absolut, dan valid menurut aturan path platform; jika tidak, gunakan `~/.config/ra-media-tools/config.toml`. Validitas serta perilaku path tetap harus diuji pada implementasi.
+
+Path output yang direncanakan mendukung absolut, `~` di awal, dan relatif terhadap home directory. Resolusi tidak memakai shell expansion dan membaca konfigurasi tidak membuat direktori. `config init` harus tidak menimpa file, aman terhadap pembuatan bersamaan, serta tidak meninggalkan file parsial jika penulisan gagal.
+
+Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`; default `warn`; output ke `stderr`; informasi sensitif tidak dicatat. Exit code membedakan sintaks/penggunaan CLI dari nilai konfigurasi invalid: `0` proses berhasil; `1` kesalahan aplikasi/sistem; `2` kesalahan sintaks/penggunaan CLI, misalnya argumen wajib tidak diberikan atau opsi tidak dikenal; `3` kesalahan konfigurasi, termasuk TOML rusak/tidak valid, nilai environment variable invalid, atau nilai konfigurasi dari argumen CLI invalid. Kesalahan sintaks/penggunaan berkode `2`; nilai konfigurasi yang gagal validasi berkode `3`. `doctor` wajib dan mengelompokkan pemeriksaan `Required`, `Optional`, serta `Feature-dependent`, tanpa false failure dari dependency opsional yang tidak diperlukan.
+
+Serde, TOML, dan library direktori platform masih kandidat evaluasi. Jangan menambahkan dependency sebelum persetujuan implementasi; Tokio tidak otomatis diperlukan.
+
+Sebelum fase dinyatakan selesai, verifikasi command tree dan exit code, prioritas serta validasi konfigurasi, perilaku aman file init, `config show`/`path`, diagnostics untuk dependency opsional, dan redaksi logging. Tambahkan unit/integration test untuk jalur sukses dan error, jalankan pemeriksaan CI, lalu sinkronkan dokumentasi. Command Fase 02 tetap target rencana sampai implementasi dan pengujiannya selesai.
 
 ## Keamanan implementasi
 

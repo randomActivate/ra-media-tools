@@ -1,6 +1,6 @@
 # Roadmap
 
-Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) (Public, branch utama `main`, remote `origin`). Remote `main` memuat dokumentasi awal. Implementasi Fase 01 di workspace lokal telah diverifikasi dan menunggu review; belum ada release binary.
+Repository resmi: [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) (Public, branch utama `main`, remote `origin`). Fase 01 telah di-commit dan di-push. Belum ada release atau binary aplikasi.
 
 Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
@@ -17,12 +17,23 @@ Roadmap ini hanya rencana. Setiap fase memerlukan persetujuan sebelum mulai; kri
 
 ## Fase 02 — CLI Engine
 
-- **Tujuan:** fondasi command tree, konfigurasi, logging, error, dan `doctor`.
-- **Ruang lingkup/tugas:** Clap/Tokio bila sesuai, config TOML, tracing, diagnostik sistem dan pesan dependency.
-- **Penerimaan:** perintah dasar memberi bantuan/error konsisten; config tervalidasi dan tidak membocorkan rahasia.
-- **Pengujian:** unit/integrasi untuk parsing, config, error, dan doctor pada Linux x86_64.
-- **Dokumentasi:** referensi perintah dan konfigurasi.
-- **Risiko/dependensi:** perilaku path dan dependency lintas OS.
+- **Status:** persiapan dokumentasi; implementasi belum dimulai dan memerlukan persetujuan pengguna.
+- **Tujuan:** command tree, Configuration Engine, logging, error handling, dan system diagnostics.
+- **Ruang lingkup:** command tree dan perilaku CLI; parsing/validasi TOML; prioritas konfigurasi; logging; error dan exit code; `ra doctor`; unit/integration test; dokumentasi dan integrasi CI.
+- **Command tree target:** `ra --help`, `ra --version`, `ra version`, `ra config show`, `ra config path`, `ra config validate`, `ra config init`, dan `ra doctor`. Semuanya target fase, bukan klaim fitur tersedia.
+- **Prioritas konfigurasi:** default aplikasi → file TOML → environment variables → argumen CLI. Merge dilakukan per field; sumber lebih tinggi mengganti field yang sama. Environment variables: `RA_GENERAL_LOG_LEVEL` dan `RA_STORAGE_OUTPUT_DIRECTORY`. Argumen CLI hanya berlaku untuk proses saat ini dan tidak mengubah file.
+- **File konfigurasi:** bila tidak tersedia, gunakan default. Bila tersedia tetapi TOML rusak/tidak valid, STOP/FAIL-SAFE: hentikan proses dengan pesan jelas, pertahankan file asli, tanpa fallback default atau perbaikan/penimpaan otomatis.
+- **Lokasi config:** ikuti standar OS. Pada Linux/Termux gunakan `XDG_CONFIG_HOME` hanya jika tidak kosong, berupa path absolut, dan valid menurut aturan path platform; jika tidak, gunakan fallback `~/.config/ra-media-tools/config.toml`. Windows `%APPDATA%\RA Media Tools\config.toml` dan macOS `~/Library/Application Support/RA Media Tools/config.toml` tetap seperti ditetapkan. Validasi lokasi dan perilakunya terhadap standar platform saat implementasi.
+- **Resolusi path output:** dukung path absolut, `~` di awal path, dan path relatif terhadap home directory. Jangan memakai shell expansion dan jangan membuat folder diam-diam saat membaca konfigurasi.
+- **`config init`:** tidak boleh menimpa file, aman terhadap proses pembuatan bersamaan, dan tidak meninggalkan file parsial jika penulisan gagal.
+- **Logging dan exit code:** level `error`, `warn`, `info`, `debug`, `trace`; default `warn`; tulis ke `stderr` tanpa data sensitif. Kode: `0` proses berhasil; `1` kesalahan aplikasi/sistem; `2` kesalahan sintaks/penggunaan CLI (misalnya argumen wajib tidak diberikan atau opsi tidak dikenal); `3` kesalahan konfigurasi (termasuk TOML rusak/tidak valid, nilai environment variable tidak valid, atau nilai konfigurasi dari argumen CLI tidak valid). Kesalahan sintaks/penggunaan berkode `2`, sedangkan nilai konfigurasi yang gagal validasi berkode `3`.
+- **Doctor:** wajib; klasifikasi pemeriksaan `Required`, `Optional`, `Feature-dependent`. Dependency optional yang tidak dibutuhkan tidak boleh menyebabkan false failure.
+- **Dependency kandidat:** Serde, TOML, dan library direktori platform masih harus dievaluasi; jangan menambah dependency sebelum persetujuan implementasi. Tokio tidak otomatis diperlukan. Pertahankan modular monolith dan jangan pecah crate tanpa kebutuhan arsitektural jelas.
+- **Tidak termasuk:** downloader, converter, compressor, AI Image Enhancer, batch processing, update manager, installer, dan GUI/TUI.
+- **Target pertama:** Linux x86_64.
+- **Kriteria penerimaan:** command tree konsisten; konfigurasi default tersedia; TOML terbaca dan tervalidasi; merge per field dan prioritas benar; file rusak mengikuti STOP/FAIL-SAFE; `config init` aman; `config show`/`path` berfungsi; `doctor` memeriksa kondisi sistem; dependency opsional tidak menyebabkan false failure; logging tidak membocorkan data sensitif; exit code sesuai pemetaan; tes dan CI lulus; dokumentasi lengkap; final audit tanpa temuan penghalang.
+- **Pengujian:** unit/integration test parsing, konfigurasi/prioritas, error/exit code, dan diagnostics; seluruh pemeriksaan workspace/CI harus lulus.
+- **Risiko:** lokasi, validitas `XDG_CONFIG_HOME`, dan semantik path lintas OS harus divalidasi saat implementasi; dependency kandidat memerlukan evaluasi dan persetujuan sebelum ditambahkan.
 
 ## Fase 03 — Converter Engine
 

@@ -1,6 +1,6 @@
 # RA Media Tools — Spesifikasi Proyek
 
-**Status:** fondasi CLI Fase 01 telah diimplementasikan dan diverifikasi. Kapabilitas media di bawah ini belum diimplementasikan atau diuji.
+**Status:** fondasi CLI Fase 01 telah diimplementasikan, diverifikasi, dan dipublikasikan di repository resmi. Fase 02 — CLI Engine masih berupa spesifikasi persiapan; fitur dan kapabilitas media belum diimplementasikan.
 
 ## Identitas
 
@@ -14,7 +14,7 @@
 | Repository resmi | [https://github.com/randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) |
 | Visibility | Public |
 | Branch utama / remote | `main` / `origin` |
-| Status repository | Remote `main` memuat dokumentasi awal; fondasi CLI Fase 01 tersedia lokal dan menunggu review, belum ada release aplikasi |
+| Status repository | `main` memuat dokumentasi dan fondasi Fase 01; belum ada release atau binary aplikasi |
 | Lisensi, model bisnis, signing key, detail kebijakan distribusi | TBD |
 
 ## Platform
@@ -23,7 +23,7 @@ Target rancangan: Linux (termasuk Debian, Ubuntu, Parrot OS), Windows CMD/PowerS
 
 ## Arsitektur dan teknologi yang direncanakan
 
-Monorepo Cargo Workspace dengan modular monolith. Rencana teknologi: Clap (CLI), Tokio (async runtime), Reqwest (HTTP), Indicatif (progress), Serde dan TOML (serialisasi/konfigurasi), Tracing (logging), Anyhow dan Thiserror (error), Cargo Test (pengujian), GitHub Actions (CI/CD). Docker opsional dan bukan runtime requirement. Pilihan ini adalah rancangan, bukan dependency yang telah dipasang.
+Monorepo Cargo Workspace dengan modular monolith. Teknologi yang sudah digunakan pada Fase 01: Clap, Tracing, Anyhow, dan Thiserror. Kandidat Fase 02: Serde, TOML, serta library direktori platform setelah evaluasi. Tokio bukan kebutuhan otomatis. Reqwest dan Indicatif tetap kandidat fase fitur yang memerlukannya. Docker opsional dan bukan runtime requirement.
 
 ## Kapabilitas yang direncanakan
 
@@ -71,7 +71,55 @@ Jangan hapus file asli atau menimpa hasil tanpa izin. Beri nama baru saat bentro
 
 ## Rancangan CLI
 
-Perintah yang telah tersedia dan diuji pada Fase 01: `ra --help`, `ra --version`, dan `ra version`. Perintah yang masih direncanakan dan belum tersedia: `ra download`, `ra convert`, `ra compress`, `ra enhance`, `ra batch`, `ra info`, `ra merge`, `ra split`, `ra config`, `ra doctor`, `ra models`, `ra update`, dan `ra changelog`. Contoh rancangan: `ra download "URL" --connections 8`, `ra convert video.mp4 --to mp3`, `ra compress foto.png --mode lossless`, `ra enhance foto.jpg --scale 2`, `ra doctor`, `ra update --check`, `ra models list`. Contoh rancangan bukan klaim fungsi; lihat repository resmi [RA Media Tools](https://github.com/randomActivate/ra-media-tools).
+Perintah yang telah tersedia dan diuji pada Fase 01: `ra --help`, `ra --version`, dan `ra version`. Command tree Fase 02 yang direncanakan:
+
+```text
+ra
+├── --help
+├── --version
+├── version
+├── config
+│   ├── show
+│   ├── path
+│   ├── validate
+│   └── init
+└── doctor
+```
+
+Semua target tersebut belum tersedia. Perintah media yang juga masih direncanakan: `ra download`, `ra convert`, `ra compress`, `ra enhance`, `ra batch`, `ra info`, `ra merge`, `ra split`, `ra models`, `ra update`, dan `ra changelog`.
+
+## Persiapan Fase 02 — CLI Engine
+
+Tujuan fase adalah membangun command tree, Configuration Engine, logging, error handling, dan system diagnostics. Ruang lingkup meliputi parsing/validasi TOML, penggabungan prioritas konfigurasi, exit code, `ra doctor`, unit/integration test, dokumentasi, dan integrasi CI. Linux x86_64 menjadi target implementasi dan pengujian pertama.
+
+Prioritas konfigurasi dari terendah ke tertinggi: default aplikasi, file TOML, environment variables, lalu argumen CLI. Penggabungan dilakukan per field; sumber berprioritas lebih tinggi mengganti field yang sama dan mempertahankan field lain. Environment variables yang ditetapkan adalah `RA_GENERAL_LOG_LEVEL` dan `RA_STORAGE_OUTPUT_DIRECTORY`. Argumen CLI hanya berlaku pada proses saat ini dan tidak otomatis menulis file. Contoh konfigurasi:
+
+```toml
+[general]
+log_level = "warn"
+
+[storage]
+output_directory = "~/RA Media Tools"
+```
+
+Lokasi konfigurasi mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_CONFIG_HOME` hanya jika nilainya tidak kosong, berupa path absolut, dan valid menurut aturan path platform terkait. Jika salah satu syarat tidak terpenuhi, gunakan lokasi fallback berikut; lokasi tetap divalidasi terhadap standar platform saat implementasi:
+
+| Platform | Lokasi |
+|---|---|
+| Linux | `$XDG_CONFIG_HOME/ra-media-tools/config.toml`, atau `~/.config/ra-media-tools/config.toml` jika XDG tidak valid/tersedia |
+| Windows | `%APPDATA%\RA Media Tools\config.toml` |
+| macOS | `~/Library/Application Support/RA Media Tools/config.toml` |
+| Termux | `$XDG_CONFIG_HOME/ra-media-tools/config.toml`, atau `~/.config/ra-media-tools/config.toml` jika XDG tidak valid/tersedia |
+
+Jika file konfigurasi tidak tersedia, gunakan default aplikasi. Jika tersedia tetapi TOML rusak/tidak valid, hentikan aplikasi dengan error konfigurasi yang jelas; pertahankan file asli, jangan fallback ke default, dan jangan memperbaiki atau menimpa otomatis (STOP/FAIL-SAFE). Path output menerima absolut, `~` di awal path, atau relatif yang diselesaikan terhadap home directory; jangan memakai shell expansion. Membaca konfigurasi tidak boleh membuat folder.
+
+`config init` tidak boleh menimpa file, harus aman bila beberapa proses membuat konfigurasi bersamaan, dan harus menghindari file parsial jika penulisan gagal. `doctor` wajib dan mengelompokkan pemeriksaan `Required`, `Optional`, dan `Feature-dependent`; dependency opsional yang tidak dibutuhkan tidak boleh menghasilkan false failure.
+
+Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`, dengan default `warn`, diarahkan ke `stderr`, serta tidak merekam informasi sensitif. Exit code membedakan kesalahan sintaks/penggunaan dari nilai konfigurasi yang tidak valid: `0` proses berhasil; `1` kesalahan aplikasi atau sistem; `2` kesalahan sintaks/penggunaan CLI, termasuk argumen wajib yang tidak diberikan atau opsi tidak dikenal; `3` kesalahan konfigurasi, termasuk TOML rusak/tidak valid, nilai environment variable tidak valid, atau nilai konfigurasi dari argumen CLI tidak valid. Kesalahan sintaks/penggunaan CLI berkode `2`; nilai konfigurasi yang gagal validasi berkode `3`.
+
+Kriteria penerimaan: command tree konsisten; konfigurasi default tersedia; TOML dapat dibaca dan divalidasi; penggabungan per field dan prioritas benar; konfigurasi rusak mengikuti STOP/FAIL-SAFE; `config init` aman; `config show` dan `config path` berfungsi; `doctor` memeriksa kondisi sistem; logging aman; exit code konsisten; seluruh tes dan CI lulus; dokumentasi lengkap; final audit tidak memiliki temuan penghalang.
+
+Serde, TOML, dan library direktori platform masih harus dievaluasi berdasarkan kebutuhan; jangan menambah dependency sebelum persetujuan implementasi. Tokio tidak otomatis diperlukan. Tidak termasuk fase ini: downloader, converter, compressor, AI Image Enhancer, batch processing, update manager, installer, dan GUI/TUI. Rincian desain dan batas fase ada di [ARCHITECTURE.md](ARCHITECTURE.md) dan [ROADMAP.md](ROADMAP.md).
 
 ## Update GitHub
 
