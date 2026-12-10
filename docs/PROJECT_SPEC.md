@@ -88,6 +88,24 @@ ra
 
 Semua target tersebut belum tersedia. Perintah media yang juga masih direncanakan: `ra download`, `ra convert`, `ra compress`, `ra enhance`, `ra batch`, `ra info`, `ra merge`, `ra split`, `ra models`, `ra update`, dan `ra changelog`.
 
+Opsi konfigurasi global yang direncanakan untuk seluruh command:
+
+| Opsi | Fungsi | Cakupan |
+|---|---|---|
+| `--log-level <LEVEL>` | Menimpa tingkat logging hanya untuk proses saat ini; nilai yang diterima `error`, `warn`, `info`, `debug`, atau `trace`. | Global, dapat digunakan sebelum atau sesudah command. |
+| `--output-directory <PATH>` | Menimpa direktori output hanya untuk proses saat ini; mengikuti aturan resolver path konfigurasi. | Global, dapat digunakan sebelum atau sesudah command. |
+
+Contoh pemakaian yang direncanakan:
+
+```sh
+ra --log-level debug doctor
+ra --output-directory "/media/data/RA Media Tools" config show
+```
+
+Kedua opsi tidak menulis perubahan ke TOML. Prioritas nilai tetap default → TOML → environment variables → CLI, dengan penggabungan per field. Rancangan global mengikuti [dokumentasi Clap `Arg::global`](https://docs.rs/clap/latest/clap/struct.Arg.html#method.global).
+
+Clap menangani kesalahan sintaks atau penggunaan CLI—misalnya opsi tidak dikenal atau argumen wajib tidak diberikan—dengan exit code `2`. Jika nilai `--log-level` atau `--output-directory` berhasil diparse sebagai argumen tetapi tidak valid secara semantik, aplikasi mengembalikan exit code `3` sebagai kesalahan konfigurasi. Validasi semantik dilakukan setelah parsing CLI agar pemetaan exit code Clap tidak bertentangan dengan pemetaan kesalahan konfigurasi.
+
 ## Persiapan Fase 02 — CLI Engine
 
 Tujuan fase adalah membangun command tree, Configuration Engine, logging, error handling, dan system diagnostics. Ruang lingkup meliputi parsing/validasi TOML, penggabungan prioritas konfigurasi, exit code, `ra doctor`, unit/integration test, dokumentasi, dan integrasi CI. Linux x86_64 menjadi target implementasi dan pengujian pertama.
@@ -101,6 +119,8 @@ log_level = "warn"
 [storage]
 output_directory = "~/RA Media Tools"
 ```
+
+TOML menggunakan Strict Configuration: field atau section yang tidak dikenal ditolak sebagai error konfigurasi dengan exit code `3`. Tidak ada silent fallback ketika konfigurasi berisi nama yang tidak didukung.
 
 Lokasi konfigurasi mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_CONFIG_HOME` hanya jika nilainya tidak kosong, berupa path absolut, dan valid menurut aturan path platform terkait. Jika salah satu syarat tidak terpenuhi, gunakan lokasi fallback berikut; lokasi tetap divalidasi terhadap standar platform saat implementasi:
 

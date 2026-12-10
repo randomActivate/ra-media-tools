@@ -62,6 +62,10 @@ ra
 
 Struktur command tersebut kini terdaftar pada parser Clap. `config` dan `doctor` masih placeholder dan belum menjalankan operasi. CLI menangani parsing, dispatch, serta penyajian; core akan menangani pemuatan, penggabungan, validasi konfigurasi, serta pemeriksaan sistem yang tidak bergantung pada terminal ketika fase-fase tersebut diimplementasikan.
 
+Opsi konfigurasi global yang direncanakan adalah `--log-level <LEVEL>` dan `--output-directory <PATH>`. Keduanya dapat digunakan sebelum atau sesudah command, berlaku hanya untuk proses saat ini, dan tidak menulis kembali TOML. Level yang diterima ialah `error`, `warn`, `info`, `debug`, dan `trace`; path output mengikuti aturan resolver di bawah. CLI tetap menjadi prioritas tertinggi dalam merge per field. Pewarisan opsi global mengikuti [dokumentasi Clap `Arg::global`](https://docs.rs/clap/latest/clap/struct.Arg.html#method.global).
+
+Clap menangani kesalahan sintaks atau penggunaan CLI—seperti opsi tidak dikenal atau argumen wajib yang tidak diberikan—dengan exit code `2`. Nilai `--log-level` atau `--output-directory` yang berhasil diparse tetapi invalid secara semantik menghasilkan exit code `3` sebagai kesalahan konfigurasi. Validasi semantik berjalan setelah parsing CLI, sehingga tidak menimpa atau berbenturan dengan exit code `2` yang ditetapkan Clap.
+
 ### Konfigurasi
 
 Format file adalah TOML. Nilai digabung menurut urutan prioritas berikut; sumber lebih tinggi mengganti nilai sumber sebelumnya:
@@ -80,6 +84,8 @@ log_level = "warn"
 [storage]
 output_directory = "~/RA Media Tools"
 ```
+
+Parsing TOML menerapkan Strict Configuration: field dan section yang tidak dikenal ditolak sebagai configuration error berkode `3`; loader tidak mengabaikannya dan tidak fallback diam-diam.
 
 Lokasi konfigurasi mengikuti standar platform. Pada Linux/Termux, gunakan `XDG_CONFIG_HOME` hanya jika nilainya tidak kosong, berupa path absolut, dan valid menurut aturan path platform terkait. Jika salah satu syarat tidak terpenuhi, gunakan lokasi fallback di bawah:
 
