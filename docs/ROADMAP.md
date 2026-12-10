@@ -17,7 +17,7 @@ Roadmap ini hanya rencana. Setiap fase memerlukan persetujuan sebelum mulai; kri
 
 ## Fase 02 — CLI Engine
 
-- **Status:** persiapan dokumentasi; implementasi belum dimulai dan memerlukan persetujuan pengguna.
+- **Status:** Command Tree Fase 02.2 telah diimplementasikan dan diuji. `config show/path/validate/init` serta `doctor` sudah terdaftar, tetapi masih placeholder dengan exit code `1`; Configuration Engine, logging lanjutan, error konfigurasi, dan diagnostics belum diimplementasikan.
 - **Tujuan:** command tree, Configuration Engine, logging, error handling, dan system diagnostics.
 - **Ruang lingkup:** command tree dan perilaku CLI; parsing/validasi TOML; prioritas konfigurasi; logging; error dan exit code; `ra doctor`; unit/integration test; dokumentasi dan integrasi CI.
 - **Command tree target:** `ra --help`, `ra --version`, `ra version`, `ra config show`, `ra config path`, `ra config validate`, `ra config init`, dan `ra doctor`. Semuanya target fase, bukan klaim fitur tersedia.

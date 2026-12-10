@@ -1,6 +1,6 @@
 # Arsitektur yang Direncanakan
 
-**Status:** Fase 01 — Project Foundation telah di-commit dan di-push ke repository resmi. Dokumen ini mencatat rancangan Fase 02 — CLI Engine; implementasinya belum dimulai.
+**Status:** Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan serta diuji. Command `config` dan `doctor` terdaftar dengan placeholder; Configuration Engine dan System Diagnostics belum tersedia. Bagian berikut tetap mencatat rancangan fase lanjutan.
 
 ## Repository proyek
 
@@ -60,7 +60,7 @@ ra
 └── doctor
 ```
 
-Daftar tersebut adalah target, bukan klaim command sudah tersedia. CLI menangani parsing dan penyajian; core menangani pemuatan, penggabungan, validasi konfigurasi, serta pemeriksaan sistem yang tidak bergantung pada terminal.
+Struktur command tersebut kini terdaftar pada parser Clap. `config` dan `doctor` masih placeholder dan belum menjalankan operasi. CLI menangani parsing, dispatch, serta penyajian; core akan menangani pemuatan, penggabungan, validasi konfigurasi, serta pemeriksaan sistem yang tidak bergantung pada terminal ketika fase-fase tersebut diimplementasikan.
 
 ### Konfigurasi
 

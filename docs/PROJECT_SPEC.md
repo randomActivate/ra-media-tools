@@ -1,6 +1,6 @@
 # RA Media Tools — Spesifikasi Proyek
 
-**Status:** fondasi CLI Fase 01 telah diimplementasikan, diverifikasi, dan dipublikasikan di repository resmi. Fase 02 — CLI Engine masih berupa spesifikasi persiapan; fitur dan kapabilitas media belum diimplementasikan.
+**Status:** fondasi CLI Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan serta diuji. Command `config` dan `doctor` dikenali, tetapi masih placeholder; Configuration Engine, System Diagnostics, dan fitur media belum diimplementasikan.
 
 ## Identitas
 
@@ -71,7 +71,7 @@ Jangan hapus file asli atau menimpa hasil tanpa izin. Beri nama baru saat bentro
 
 ## Rancangan CLI
 
-Perintah yang telah tersedia dan diuji pada Fase 01: `ra --help`, `ra --version`, dan `ra version`. Command tree Fase 02 yang direncanakan:
+Perintah yang berfungsi dan diuji: `ra --help`, `ra --version`, dan `ra version`. Command tree Fase 02.2 juga mendaftarkan perintah berikut; command `config` dan `doctor` menampilkan pesan belum tersedia dan keluar dengan kode `1` sampai handler fiturnya diimplementasikan:
 
 ```text
 ra

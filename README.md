@@ -2,7 +2,7 @@
 
 RA Media Tools adalah fondasi CLI Rust lintas platform milik Random Activated. Repository resmi: [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) (Public, branch utama `main`). Aplikasi dirancang untuk pemrosesan media secara lokal.
 
-> Status: Fase 01 telah menyediakan executable `ra`, bantuan, dan informasi versi. Downloader, converter, compressor, AI enhancer, updater, dan engine media belum diimplementasikan.
+> Status: Fase 01 menyediakan executable `ra`, bantuan, dan informasi versi. Command tree Fase 02.2 mendaftarkan `config` dan `doctor`, tetapi command tersebut masih placeholder; Configuration Engine dan System Diagnostics belum diimplementasikan. Fitur media juga belum diimplementasikan.
 
 ## Persyaratan pengembangan
 
@@ -46,7 +46,7 @@ Build release menghasilkan binary bernama `ra` di `target/release/ra` pada Linux
 
 ## Struktur awal
 
-- `apps/ra-cli`: parsing argumen dan antarmuka terminal.
+- `apps/ra-cli`: definisi command Clap di `src/cli.rs`, dispatch, dan antarmuka terminal.
 - `crates/ra-core`: operasi dasar aplikasi dan error domain.
 - `docs/`: spesifikasi, arsitektur, roadmap, dan panduan pengembangan.
 - `.github/workflows/ci.yml`: format, lint, test, dan build Linux pada GitHub Actions.

@@ -1,6 +1,6 @@
 # Panduan Pengembangan
 
-Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Fase 01 — Project Foundation telah di-commit dan di-push. Fase 02 masih dalam tahap persiapan dokumentasi; implementasinya belum dimulai. Fitur media dan binary yang diterbitkan melalui GitHub Release belum tersedia.
+Repository resmi [randomActivate/ra-media-tools](https://github.com/randomActivate/ra-media-tools) berstatus Public dengan branch utama `main` dan remote `origin`. Fase 01 dan Command Tree Fase 02.2 telah diimplementasikan; `config` serta `doctor` masih placeholder. Configuration Engine, System Diagnostics, fitur media, dan binary yang diterbitkan melalui GitHub Release belum tersedia.
 
 Lisensi, model bisnis, signing key, dan detail kebijakan distribusi tetap TBD.
 
@@ -44,9 +44,9 @@ Untuk memperbarui action, pilih versi rilis dari repository resmi pemilik action
 
 Rujukan: [GitHub Docs — secure use of third-party actions](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions), [actions/checkout tag v7.0.1](https://github.com/actions/checkout/tree/3d3c42e5aac5ba805825da76410c181273ba90b1), dan [commit sumber dtolnay/rust-toolchain yang terverifikasi](https://github.com/dtolnay/rust-toolchain/tree/d915a31d3cb64096b97269d1c7dd6373c82e7d31).
 
-## Persiapan pengembangan Fase 02
+## Pengembangan Fase 02
 
-Fase 02 belum diimplementasikan. Sebelum mulai, pastikan persetujuan pengguna dan baca keputusan serta kriteria penerimaan di [PROJECT_SPEC.md](PROJECT_SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md), dan [ROADMAP.md](ROADMAP.md). Targetnya Linux x86_64 dengan Rust Stable dan Cargo Workspace yang ada; pertahankan modular monolith.
+Command Tree Fase 02.2 telah diimplementasikan. Sebelum melanjutkan fase berikutnya, pastikan persetujuan pengguna dan baca keputusan serta kriteria penerimaan di [PROJECT_SPEC.md](PROJECT_SPEC.md), [ARCHITECTURE.md](ARCHITECTURE.md), dan [ROADMAP.md](ROADMAP.md). Configuration Engine dan System Diagnostics belum diimplementasikan. Targetnya Linux x86_64 dengan Rust Stable dan Cargo Workspace yang ada; pertahankan modular monolith.
 
 Configuration Engine yang direncanakan menggabungkan nilai per field dengan prioritas default aplikasi → TOML → environment variables → CLI. Environment variables yang ditetapkan: `RA_GENERAL_LOG_LEVEL` dan `RA_STORAGE_OUTPUT_DIRECTORY`. CLI hanya berlaku pada proses berjalan dan tidak menulis balik file.
 
@@ -76,7 +76,7 @@ Logging mendukung `error`, `warn`, `info`, `debug`, dan `trace`; default `warn`;
 
 Serde, TOML, dan library direktori platform masih kandidat evaluasi. Jangan menambahkan dependency sebelum persetujuan implementasi; Tokio tidak otomatis diperlukan.
 
-Sebelum fase dinyatakan selesai, verifikasi command tree dan exit code, prioritas serta validasi konfigurasi, perilaku aman file init, `config show`/`path`, diagnostics untuk dependency opsional, dan redaksi logging. Tambahkan unit/integration test untuk jalur sukses dan error, jalankan pemeriksaan CI, lalu sinkronkan dokumentasi. Command Fase 02 tetap target rencana sampai implementasi dan pengujiannya selesai.
+Sebelum Fase 02 dinyatakan selesai, verifikasi command tree dan exit code, prioritas serta validasi konfigurasi, perilaku aman file init, `config show`/`path`, diagnostics untuk dependency opsional, dan redaksi logging. Tambahkan unit/integration test untuk jalur sukses dan error, jalankan pemeriksaan CI, lalu sinkronkan dokumentasi. Command lanjutan tidak boleh disebut berfungsi sampai handler dan pengujiannya selesai.
 
 ## Keamanan implementasi
 
